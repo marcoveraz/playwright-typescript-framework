@@ -5,27 +5,34 @@ import {
 import { PostPayloads } from '../../../src/api/payloads/jsonplaceholder/posts';
 import { Utils } from '../../../src/utils/Utils';
 
-test.describe('Post services', () => {
+test.describe('Posts API', () => {
   test('Get post by id', async ({ postsClient }) => {
-    const response = await postsClient.getPost(1);
+    const postId = 1;
+
+    const response = await postsClient.getPost(postId);
 
     expect(response.status()).toBe(200);
 
     const body = await response.json();
 
-    expect(body.id).toBe(1);
+    expect(body.id).toBe(postId);
+    expect(body.userId).toBeDefined();
+    expect(body.title).toBeTruthy();
+    expect(body.body).toBeTruthy();
   });
 
   test('Create new resource', async ({ postsClient }) => {
-    const response = await postsClient.createPost(
-      PostPayloads.getRandomResource(2),
-    );
+    const payload = PostPayloads.getRandomResource(Utils.getRandomNumber(2));
+
+    const response = await postsClient.createPost(payload);
 
     expect(response.status()).toBe(201);
 
     const body = await response.json();
 
-    expect(body.id).toBe(1);
+    expect(body.title).toBe(payload.title);
+    expect(body.body).toBe(payload.body);
+    expect(body.userId).toBe(payload.userId);
   });
 
   test('Perform CRUD operations on posts resource', async ({ postsClient }) => {
