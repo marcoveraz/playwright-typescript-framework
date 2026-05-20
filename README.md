@@ -35,24 +35,53 @@ This project follows a scalable and maintainable automation architecture:
 
 ## 📁 Project Structure
 
-```
+```text
 project-root/
+│── .github/                 # GitHub workflows, PR templates, CODEOWNERS
+│── data/                    # Test data files
+│
 │── src/
-│   ├── api/                 # API clients, services, payloads, and schemas
-│   ├── config/              # Environment and framework configuration
-│   ├── fixtures/            # Playwright fixtures and shared setup
-│   ├── models/              # Data models and interfaces
-│   ├── pages/               # Page Object Model classes
-│   ├── utils/               # Utility functions and helpers
+│   ├── api/
+│   │   ├── clients/
+│   │   │   └── jsonplaceholder/   # API client classes
+│   │   ├── fixtures/              # API fixtures
+│   │   ├── models/
+│   │   │   └── jsonplaceholder/   # API data models/interfaces
+│   │   ├── payloads/
+│   │   │   └── jsonplaceholder/   # API request payload builders
+│   │   ├── utils/                 # API-specific utilities
+│   │   └── base.api.ts            # Base API functionality
+│   │
+│   ├── config/
+│   │   └── saucedemo/             # Environment/configuration files
+│   │
+│   ├── fixtures/
+│   │   └── saucedemo/             # Playwright UI fixtures
+│   │
+│   ├── models/                    # Shared UI/domain models
+│   │
+│   ├── pages/
+│   │   └── saucedemo/             # Page Object Model classes
+│   │
+│   └── utils/                     # Shared utilities and helpers
 │
 │── tests/
-│   ├── ui/                  # UI test specifications
-│   └── api/                 # API test specifications
+│   ├── api/
+│   │   └── jsonplaceholder/       # API test specs
+│   └── ui/
+│       └── saucedemo/             # UI test specs
 │
-│── test-results/            # Test execution artifacts
-│── playwright-report/       # Playwright HTML reports
-│── allure-results/          # Allure raw results
-│── allure-report/           # Allure generated reports
+│── test-results/                  # Test execution artifacts
+│── playwright-report/             # Playwright HTML reports
+│── allure-results/                # Allure raw results
+│── allure-report/                 # Allure generated reports
+│
+│── .gitignore
+│── .prettierrc
+│── package.json
+│── package-lock.json
+│── playwright.config.ts
+│── README.md
 ```
 
 ---

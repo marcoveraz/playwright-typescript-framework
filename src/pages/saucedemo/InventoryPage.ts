@@ -78,8 +78,7 @@ export class InventoryPage {
     if (availableProducts.length === 0) return [];
 
     const selectedProducts: ProductAndPrice[] = [];
-    const utils = new Utils();
-    const randomUniqueNumbers = utils.getUniqueRandomNumbers(
+    const randomUniqueNumbers = Utils.getUniqueRandomNumbers(
       availableProducts.length,
       totalSelect,
     );
@@ -106,8 +105,7 @@ export class InventoryPage {
 
     if (availableProducts.length === 0) return;
 
-    const utils = new Utils();
-    const randomUniqueNumbers = utils.getUniqueRandomNumbers(
+    const randomUniqueNumbers = Utils.getUniqueRandomNumbers(
       availableProducts.length,
       totalSelect,
     );
@@ -128,8 +126,7 @@ export class InventoryPage {
 
     if (availableButtons.length === 0) return;
 
-    const utils = new Utils();
-    const randomUniqueNumbers = utils.getUniqueRandomNumbers(
+    const randomUniqueNumbers = Utils.getUniqueRandomNumbers(
       availableButtons.length,
       totalSelect,
     );

@@ -18,7 +18,6 @@ test.describe('Checkout flow', () => {
     loginPage,
   }) => {
     const waitUtils = new WaitUtils();
-    const utils = new Utils();
     const productUtils = new ProductUtils();
 
     await waitUtils.waitForPageReady(
@@ -36,7 +35,7 @@ test.describe('Checkout flow', () => {
     const totalAvailableProducts =
       await inventoryPage.getTotalAvailableProducts();
 
-    const randomProductCount = utils.getRandomNumber(totalAvailableProducts);
+    const randomProductCount = Utils.getRandomNumber(totalAvailableProducts);
 
     const selectedProducts =
       await inventoryPage.selectRandomProductsAndReturnDetails(
@@ -73,7 +72,7 @@ test.describe('Checkout flow', () => {
     ).toBe(true);
 
     expect(
-      utils.extractNumber(await checkoutOverviewPage.getSubTotalValue()),
+      Utils.extractNumber(await checkoutOverviewPage.getSubTotalValue()),
     ).toBe(productUtils.getTotalPrice(selectedProducts));
 
     await checkoutOverviewPage.clickOnFinishButton();
