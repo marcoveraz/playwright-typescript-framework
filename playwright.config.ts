@@ -19,6 +19,7 @@ export default defineConfig({
       args: ['--start-maximized'],
       slowMo: 800, // in milliseconds; slows down each action to better visualize interactions (useful for debugging, but increases test execution time)
     },
+    baseURL: 'https://jsonplaceholder.typicode.com',
   },
 
   reporter: [
