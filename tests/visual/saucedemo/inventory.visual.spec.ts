@@ -38,7 +38,7 @@ test.describe('Inventory products visual', () => {
     );
 
     await expect(shoppingCartPage.getTShirtRedImage()).toHaveScreenshot(
-      'thsirt-red.png',
+      'tshirt-red.png',
     );
   });
 });
