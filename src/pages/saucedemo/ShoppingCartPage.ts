@@ -9,6 +9,12 @@ export class ShoppingCartPage {
   readonly productInventoryItem: Locator;
   readonly checkoutButton: Locator;
   readonly continueShoppingButton: Locator;
+  readonly backPackImage: Locator;
+  readonly tShirtImage: Locator;
+  readonly onesieImage: Locator;
+  readonly bikeLightImage: Locator;
+  readonly fleeceJacketImage: Locator;
+  readonly tShirtRedImage: Locator;
 
   constructor(page: Page) {
     this.productRemoveButton = 'button[data-test^="remove-"]';
@@ -21,6 +27,14 @@ export class ShoppingCartPage {
     this.productInventoryItem = page.locator('div[data-test="inventory-item"]');
     this.checkoutButton = page.locator('#checkout');
     this.continueShoppingButton = page.locator('#continue-shopping');
+    this.backPackImage = page.locator('[alt="Sauce Labs Backpack"]');
+    this.tShirtImage = page.locator('[alt="Sauce Labs Bolt T-Shirt"]');
+    this.onesieImage = page.locator('[alt="Sauce Labs Onesie"]');
+    this.bikeLightImage = page.locator('[alt="Sauce Labs Bike Light"]');
+    this.fleeceJacketImage = page.locator('[alt="Sauce Labs Fleece Jacket"]');
+    this.tShirtRedImage = page.locator(
+      '[alt="Test.allTheThings() T-Shirt (Red)"]',
+    );
   }
 
   async clickOnCheckoutButton(): Promise<void> {
@@ -62,5 +76,29 @@ export class ShoppingCartPage {
     return products.every((sel) =>
       cart.some((c) => c.name === sel.name && c.price === sel.price),
     );
+  }
+
+  getBackPackImage(): Locator {
+    return this.backPackImage;
+  }
+
+  getTShirtImage(): Locator {
+    return this.tShirtImage;
+  }
+
+  getOnesieImage(): Locator {
+    return this.onesieImage;
+  }
+
+  getBikeLightImage(): Locator {
+    return this.bikeLightImage;
+  }
+
+  getFleeceJacketImage(): Locator {
+    return this.fleeceJacketImage;
+  }
+
+  getTShirtRedImage(): Locator {
+    return this.tShirtRedImage;
   }
 }
